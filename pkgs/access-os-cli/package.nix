@@ -39,8 +39,8 @@ stdenv.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "Boo15mario";
     repo = "access-os-config";
-    rev = "6520b937c0f05402d9af5d900e899c8e403f5e69";
-    hash = "sha256-D3yuagS5ipXPrH06Z0q4UzKtiK829J9MnIdXeYkrUMQ=";
+    rev = "4ad364061e162020d4d5e12c94babbbcdeb5ccc5";
+    hash = "sha256-iVFQ8ru+Pmh42gppsofmmx49ulQ6BgbdRI8y6MEIqjU=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
