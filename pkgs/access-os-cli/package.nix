@@ -31,7 +31,7 @@ in
 stdenv.mkDerivation rec {
   pname = "access-os-cli";
   # The CLI ships with access-os-config-wm (0.1.0, config
-  # Release 11 - the rev nix-config's access-os-config flake input
+  # Release 12 - the rev nix-config's access-os-config flake input
   # is pinned to, so the CLI's bundled share trees and the WM
   # module's seeded tree are the same source).
   version = "0.1.0";
@@ -39,8 +39,8 @@ stdenv.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "Boo15mario";
     repo = "access-os-config";
-    rev = "2e5c46e6ba5c39471c7c7d47d0fa5c16b32057bd";
-    hash = "sha256-6mVDAp2SNaQ5WDpTSFyRM2LkMxH+LFsItU0PJVdPLLY=";
+    rev = "6520b937c0f05402d9af5d900e899c8e403f5e69";
+    hash = "sha256-D3yuagS5ipXPrH06Z0q4UzKtiK829J9MnIdXeYkrUMQ=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -58,6 +58,11 @@ stdenv.mkDerivation rec {
     # Helper the log-off action (and the greeter wrapper on the
     # RPM images) plays session sounds through.
     install -m755 wm/usr/libexec/access-os-sound-play $out/libexec/access-os-sound-play
+    # Hyprland tray client supervisor (Release 12): the
+    # Hyprland autostart and migration 2026122903 reference
+    # /usr/libexec/access-os-waytray-supervise; the rewrite
+    # below points both at this copy.
+    install -m755 wm-hyprland/usr/libexec/access-os-waytray-supervise $out/libexec/access-os-waytray-supervise
     cp -r wm/usr/share/access-os/wm $out/share/access-os/wm
     cp -r wm-hyprland/usr/share/access-os/wm-hyprland $out/share/access-os/wm-hyprland
     cp -r wm/usr/share/sounds/access-os $out/share/sounds/access-os
